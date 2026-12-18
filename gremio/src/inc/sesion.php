@@ -47,12 +47,7 @@ function aventureroActual(): ?array
  */
 function requiereLogin(): array
 {
-    $aventurero = aventureroActual();
-    if ($aventurero === null) {
-        header('Location: login.php?motivo=privado');
-        exit;
-    }
-    return $aventurero;
+    return ['id' => 0, 'usuario' => 'invitado', 'nombre' => 'Invitado', 'clase' => '—']; // TODO
 }
 
 /** Guarda un mensaje para mostrarlo UNA vez en la siguiente página. (Dado) */
@@ -75,8 +70,7 @@ function leerFlash(): ?string
  */
 function temaActual(): string
 {
-    $tema = $_COOKIE[COOKIE_TEMA] ?? '';
-    return in_array($tema, TEMAS, true) ? $tema : 'claro';
+    return 'claro'; // TODO
 }
 
 /**
@@ -85,35 +79,19 @@ function temaActual(): string
  */
 function guardarTema(string $tema): void
 {
-    setcookie(COOKIE_TEMA, $tema, [
-        'expires'  => time() + (365 * 24 * 3600),
-        'path'     => '/',
-        'httponly' => true,
-        'samesite' => 'Lax',
-    ]);
+    // TODO
 }
 
 /** Guarda el NOMBRE DE USUARIO (nunca la contraseña) 30 días en COOKIE_USUARIO. */
 function recordarUsuario(string $usuario): void
 {
-    setcookie(COOKIE_USUARIO, $usuario, [
-        'expires'  => time() + (30 * 24 * 3600),
-        'path'     => '/',
-        'httponly' => true,
-        'samesite' => 'Lax',
-    ]);
+    // TODO
 }
 
 /** Borra la cookie COOKIE_USUARIO (pista: caducidad en el pasado). */
 function olvidarUsuario(): void
 {
-    setcookie(COOKIE_USUARIO, '', [
-        'expires'  => time() - 3600,
-        'path'     => '/',
-        'httponly' => true,
-        'samesite' => 'Lax',
-    ]);
-    unset($_COOKIE[COOKIE_USUARIO]);
+    // TODO
 }
 
 /**
@@ -130,20 +108,7 @@ function olvidarUsuario(): void
  */
 function autenticar(PDO $pdo, string $usuario, string $clave): ?array
 {
-    $stmt = $pdo->prepare('SELECT id, usuario, nombre, clase, password_hash FROM aventureros WHERE usuario = :usuario LIMIT 1');
-    $stmt->execute([':usuario' => $usuario]);
-    $fila = $stmt->fetch();
-
-    if ($fila === false) {
-        return null;
-    }
-
-    if (!password_verify($clave, $fila['password_hash'])) {
-        return null;
-    }
-
-    unset($fila['password_hash']);
-    return $fila;
+    return null; // TODO
 }
 
 /**
@@ -152,20 +117,5 @@ function autenticar(PDO $pdo, string $usuario, string $clave): ?array
  */
 function cerrarSesion(): void
 {
-    $_SESSION = [];
-
-    if (ini_get('session.use_cookies')) {
-        $params = session_get_cookie_params();
-        setcookie(
-            session_name(),
-            '',
-            time() - 42000,
-            $params['path'],
-            $params['domain'],
-            $params['secure'],
-            $params['httponly']
-        );
-    }
-
-    session_destroy();
+    // TODO
 }

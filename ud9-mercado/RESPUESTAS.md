@@ -64,15 +64,15 @@ Como resultado, la base de datos queda **inconsistente**: Lío pierde el oro, pe
 
 > **Pendiente antes de enviar en Canvas:** añade aquí las capturas reales tomadas desde `http://localhost:8080/ud9-mercado/` en tu entorno `docker-lamp-dwes`.
 
-- **Paso 1 · Conexión (`01_conexion.php`):** _[Añadir captura]_
-- **Paso 2 · Catálogo con filtros (`02_catalogo.php`):** _[Añadir captura]_
-- **Paso 4 · CRUD de objetos (`04_objetos.php`):** _[Añadir captura]_
-- **Paso 5 · Inyección SQL y login seguro (`05_login.php`):** _[Añadir captura]_
-- **Paso 6 · Compra con transacción (`06_comprar.php`):** _[Añadir captura]_
-- **Paso 7 · Importación CSV (`07_csv.php`):** _[Añadir captura]_
+- **Paso 1 · Conexión (`01_conexion.php`)
+- **Paso 2 · Catálogo con filtros (`02_catalogo.php`):
+- **Paso 4 · CRUD de objetos (`04_objetos.php`):
+- **Paso 5 · Inyección SQL y login seguro (`05_login.php`)
+- **Paso 6 · Compra con transacción (`06_comprar.php`)
+- **Paso 7 · Importación CSV (`07_csv.php`)
 
 ---
 
 ## Uso de IA
 
-_[Indicar aquí si se ha utilizado el cuaderno de NotebookLM del profesor u otra herramienta conforme a las reglas del módulo.]_
+apoyo en la ia para php y docker

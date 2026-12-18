@@ -29,15 +29,7 @@ function e(string $texto): string
  */
 function etiquetaRango(string $rango): string
 {
-    return match ($rango) {
-        'E' => 'Novato',
-        'D' => 'Aprendiz',
-        'C' => 'Veterano',
-        'B' => 'Experto',
-        'A' => 'Élite',
-        'S' => 'Leyenda',
-        default => '¿?',
-    };
+    return '¿?'; // TODO
 }
 
 /**
@@ -47,12 +39,7 @@ function etiquetaRango(string $rango): string
  */
 function claseRango(string $rango): string
 {
-    return match ($rango) {
-        'E', 'D' => 'facil',
-        'C', 'B' => 'media',
-        'A', 'S' => 'dificil',
-        default  => '',
-    };
+    return ''; // TODO
 }
 
 /**
@@ -61,7 +48,7 @@ function claseRango(string $rango): string
  */
 function formatearOro(int $oro): string
 {
-    return number_format($oro, 0, ',', '.') . ' mo';
+    return $oro . ' mo'; // TODO
 }
 
 /**
@@ -71,15 +58,7 @@ function formatearOro(int $oro): string
  */
 function filtrarMisiones(array $misiones, ?string $rango, int $oroMinimo): array
 {
-    $filtradas = [];
-    foreach ($misiones as $mision) {
-        $coincideRango = ($rango === null || $mision['rango'] === $rango);
-        $coincideOro   = ($mision['recompensa'] >= $oroMinimo);
-        if ($coincideRango && $coincideOro) {
-            $filtradas[] = $mision;
-        }
-    }
-    return $filtradas;
+    return $misiones; // TODO
 }
 
 /**
@@ -87,12 +66,7 @@ function filtrarMisiones(array $misiones, ?string $rango, int $oroMinimo): array
  */
 function buscarMision(array $misiones, string $id): ?array
 {
-    foreach ($misiones as $mision) {
-        if ($mision['id'] === $id) {
-            return $mision;
-        }
-    }
-    return null;
+    return null; // TODO
 }
 
 /**
@@ -101,14 +75,7 @@ function buscarMision(array $misiones, string $id): ?array
  */
 function totalRecompensa(array $misiones, array $ids): int
 {
-    $total = 0;
-    foreach ($ids as $id) {
-        $mision = buscarMision($misiones, $id);
-        if ($mision !== null) {
-            $total += $mision['recompensa'];
-        }
-    }
-    return $total;
+    return 0; // TODO
 }
 
 /**
@@ -118,11 +85,7 @@ function totalRecompensa(array $misiones, array $ids): int
  */
 function leerRangoFiltro(array $get): ?string
 {
-    if (!isset($get['rango']) || !is_string($get['rango'])) {
-        return null;
-    }
-    $rango = strtoupper(trim($get['rango']));
-    return in_array($rango, RANGOS, true) ? $rango : null;
+    return null; // TODO
 }
 
 /**
@@ -132,14 +95,5 @@ function leerRangoFiltro(array $get): ?string
  */
 function leerOroMinimo(array $get): int
 {
-    if (!isset($get['oro'])) {
-        return 0;
-    }
-    $val = filter_var($get['oro'], FILTER_VALIDATE_INT, [
-        'options' => [
-            'min_range' => 0,
-            'max_range' => 10000,
-        ],
-    ]);
-    return $val !== false ? $val : 0;
+    return 0; // TODO
 }
